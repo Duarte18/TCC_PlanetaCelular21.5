@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Administrativo - Planeta Celular</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="admin-header">
+      <div class="logo-admin">
+        <img src="imagens_em_uso/planetacelularlogo.png" alt="Logo" />
+        <h1>Painel Administrativo</h1>
+      </div>
+      <div class="notificacoes">
+        <i class="fas fa-bell"></i>
+        <span class="badge">3</span>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <aside class="sidebar">
+        <ul>
+          <li class="active">👥 Usuários</li>
+          <li>📦 Produtos</li>
+          <li>🧾 Orçamentos</li>
+          <li>🚚 Rastreamento</li>
+          <li>📊 Relatórios</li>
+        </ul>
+      </aside>
+
+      <main class="main-content">
+        <section id="usuarios">
+          <h2>Gerenciar Usuários</h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>E-mail</th>
+                  <th>Telefone</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>João Silva</td>
+                  <td>joao@email.com</td>
+                  <td>(14) 99999-9999</td>
+                  <td>
+                    <button class="editar-btn">Editar</button>
+                    <button class="excluir-btn">Excluir</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Maria Souza</td>
+                  <td>maria@email.com</td>
+                  <td>(14) 98888-8888</td>
+                  <td>
+                    <button class="editar-btn">Editar</button>
+                    <button class="excluir-btn">Excluir</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

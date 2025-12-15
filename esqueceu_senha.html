@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperação de Conta</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo-container">
+        <a href="index.html">
+          <img
+            src="imagens_em_uso/planetacelularlogo.png"
+            alt="Planeta Celular"
+            class="logo"
+          />
+        </a>
+      </div>
+      <button class="menu-toggle">
+        <span aria-label="Abrir menu">☰</span>
+      </button>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="orcamento.html">Orçamento</a></li>
+          <li><a href="produtos.html">Produto</a></li>
+          <li><a href="https:\\wa.me\5514996782323" target="_blank">Contato</a></li>
+          <li><a href="pedido.html">Status do pedido</a></li>
+          <li id="login-item"><a href="login.html">Entre / Cadastre-se</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="esqueceu-container">
+        <div class="esqueceu-fundo">
+          <div class="esqueceu-insira">
+            <h3>
+              Por favor, insira o seu endereço de e-mail. Nós lhe enviaremos um
+              e-mail com a senha.
+            </h3>
+            <label for="email-recuperacao" class="recuperacao-label">
+              E-mail
+            </label>
+            <input id="email-recuperacao" type="text" />
+            <button id="btn-email-recuperacao" type="submit">
+              Recuperar Senha
+            </button>
+            <div id="aviso-recuperacao" style="margin-top:15px; color:green; font-weight:bold;"></div>
+            <div class="temporizador-container">
+              <h4>Tempo até a próxima tentativa</h4>
+              <div id="temporizador"><h4>03:00</h4></div>
+            </div>
+            <h4 class="clique-link">
+              <a href="index.html">Página Inicial!</a>
+            </h4>
+            <h4 class="clique-link">
+              <a href="login.html">Voltar</a>
+            </h4>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>Endereço / Contato</h3>
+          <ul>
+            <li>📍 Rua Quinze de Novembro, 550, Centro</li>
+            <li>
+              <a href="https://wa.me/SEUNUMERO" target="_blank">
+                <i class="fab fa-whatsapp"></i> (14) 99712-8655
+              </a>
+            </li>
+
+            <li>✉️ suporte@planetacelular.com</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Links Rápidos</h3>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="orcamento.html">Orçamento</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="pedido.html">Status do reparo</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Redes Sociais</h3>
+          <ul>
+            <li>
+              <a
+                href="https://www.facebook.com/profile.php?id=61572742367532"
+                target="_blank"
+              >
+                <i class="fab fa-facebook"></i> Facebook
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="https://www.instagram.com/planetacelular14/"
+                target="_blank"
+              >
+                <i class="fab fa-instagram"></i> Instagram
+              </a>
+            </li>
+            <li><a href="#">🐦 Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Planeta Celular. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

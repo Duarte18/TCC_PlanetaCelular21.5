@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orçamentos - PLaneta Celular</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+    />
+  </head>
+  <body>
+
+    <header>
+      <div class="logo-container">
+        <a href="index.html">
+          <img
+            src="imagens_em_uso/planetacelularlogo.png"
+            alt="Planeta Celular"
+            class="logo"
+          />
+        </a>
+      </div>
+      <button class="menu-toggle">
+        <span aria-label="Abrir menu">☰</span>
+      </button>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="orcamento.html">Orçamento</a></li>
+          <li><a href="produtos.php">Produto</a></li>
+          <li><a href="https:\\wa.me\5514996782323" target="_blank">Contato</a></li>
+          <li id="login-item"><a href="login.php">Entre / Cadastre-se</a></li>
+        </ul>
+      </nav>
+    </header>
+    <form action="orcamento.php" method="post" >
+
+    <main>
+
+      <div class="orcamento-container">
+        <div class="orcamento-fundo">
+          <h1 class="orcamento-titulo">
+            <img src="imagens_em_uso/solicite_orcamento.png" />
+          </h1>
+
+          <form id="form-orcamento" action="orcamento.php" method="POST">
+            <label for="marca">Marca</label>
+            <select id="marca" name="marca" required onchange="atualizarModelos()">
+              <option value="">Selecione a Marca do Aparelho</option>
+              <option value="Samsung">Samsung</option>
+              <option value="iPhone">iPhone</option>
+              <option value="LG">LG</option>
+              <option value="Motorola">Motorola</option>
+              <option value="Xiaomi">Xiaomi</option>
+            </select>
+
+            <label for="modelo">Modelo</label>
+            <select id="modelo" name="modelo" required>
+              <option value="">Selecione o Modelo do aparelho</option>
+            </select>
+            <script>
+              const modelosPorMarca = {
+                "Samsung": ["Galaxy S23", "Galaxy A54", "Galaxy Note 20"],
+                "iPhone": ["iPhone 14", "iPhone 13", "iPhone SE"],
+                "LG": ["LG K61", "LG Velvet", "LG G8"],
+                "Motorola": ["Moto G73", "Moto E22", "Moto Edge 30"],
+                "Xiaomi": ["Redmi Note 12", "Poco X5", "Mi 11 Lite"]
+              };
+            
+              function atualizarModelos() {
+                const marca = document.getElementById("marca").value;
+                const modeloSelect = document.getElementById("modelo");
+                
+                // Limpa os modelos atuais
+                modeloSelect.innerHTML = '<option value="">Selecione o Modelo do aparelho</option>';
+            
+                if (modelosPorMarca[marca]) {
+                  modelosPorMarca[marca].forEach(function(modelo) {
+                    const option = document.createElement("option");
+                    option.value = modelo;
+                    option.text = modelo;
+                    modeloSelect.appendChild(option);
+                  });
+                }
+              }
+              
+            </script>
+            <label for="defeito">Defeito</label>
+            <select id="defeito" name="defeito" required>
+              <option value="">Selecione o defeito</option>
+              <option value="Tela quebrada">Tela quebrada</option>
+              <option value="Bateria">Bateria</option>
+              <option value="Não liga">Não liga</option>
+              <option value="Som">Não está saindo som</option>
+            </select>
+            <label for="telefone">Telefone</label>
+            <input
+              type="number"
+              id="telefone"
+              name="telefone"
+              placeholder="Insira o Telefone Para Contato"
+              class="sem-setinhas"
+              required
+            />
+            
+            <div id="endereco-box" class="info-box" style="display:none;">
+              <label for="endereco">Endereço:</label>
+              <input type="text" id="endereco" name="endereco" placeholder="Digite o endereço para coleta">
+            </div>
+            <input type="hidden" id="feitoPor" name="feitoPor">
+            <div class="checkbox-container">
+              <input type="checkbox" id="termos-checkbox" required/>
+              <label for="termos-checkbox" class="checkbox-label">
+                <h5 class="termos-clique">
+                  <a href="#" onclick="abrirModal(); return false;">
+                    Aceitar nossos termos e condições.Ler atentamente!
+                  </a>
+                </h5>
+              </label>
+            </div><br>
+            <div class="checkbox-container">
+              <input type="checkbox" id="coleta" name="coleta" value="1" onchange="mostrarEndereco()">
+              <label for="coleta">Solicitar Coleta do aparelho (R$ 50,00)</label>
+            </div>
+            <button id="btn-e-orcamento" type="submit">Enviar Orçamento</button>
+            <div class="clique-link">
+              <a href="index.html" class="botao-menor">Voltar para a Página Inicial</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <div id="modal-termos" class="modal">
+      <div class="modal-conteudo">
+        <span class="fechar-modal" onclick="fecharModal()">&times;</span>
+        <div id="conteudo-arquivo">
+          <h1>📄 Termos de Serviço – Planeta Celular</h1>
+          <p>
+            Última atualização: Maio de 2025<br /><br />
+            Seja bem-vindo ao site da Planeta Celular, especializada em conserto de celulares.
+            Ao utilizar nossos serviços ou navegar por este site, você concorda com os termos abaixo:
+          </p>
+    
+          <p><strong>1. Objetivo</strong><br />
+            Prestamos serviços de diagnóstico, manutenção e conserto de celulares multimarcas. Nosso objetivo é oferecer soluções técnicas com qualidade, segurança e transparência.</p>
+    
+          <p><strong>2. Orçamento e Aprovação</strong><br />
+            O orçamento é gratuito e sem compromisso.<br />
+            O serviço só será iniciado após aprovação expressa do cliente (por escrito, WhatsApp, e-mail ou presencialmente).<br />
+            Os valores podem sofrer alterações caso o diagnóstico inicial identifique problemas adicionais. Nesse caso, o cliente será consultado novamente.</p>
+    
+          <p><strong>3. Prazo de Entrega</strong><br />
+            O prazo para conclusão do serviço será informado no momento da aprovação.<br />
+            Este prazo pode variar conforme a disponibilidade de peças ou complexidade do reparo. O cliente será informado em caso de atraso.</p>
+    
+          <p><strong>4. Garantia dos Serviços</strong><br />
+            Os serviços realizados possuem garantia de 90 dias, conforme o Código de Defesa do Consumidor.<br />
+            A garantia cobre exclusivamente os serviços realizados e peças trocadas.<br />
+            Danos por mau uso, quedas, oxidação (água) ou tentativa de abertura por terceiros anulam a garantia.</p>
+    
+          <p><strong>5. Responsabilidade do Cliente</strong><br />
+            Informar corretamente o defeito percebido no aparelho.<br />
+            Retirar o aparelho no prazo combinado. Equipamentos não retirados após 90 dias do conserto estarão sujeitos a descarte ou leilão para cobrir custos.</p>
+    
+          <p><strong>6. Privacidade e Dados Pessoais</strong><br />
+            Não acessamos ou copiamos dados pessoais do cliente sem autorização.<br />
+            Recomendamos o backup completo antes de qualquer intervenção técnica. Não nos responsabilizamos por perda de dados.</p>
+    
+          <p><strong>7. Formas de Pagamento</strong><br />
+            Aceitamos pagamentos em dinheiro, Pix, cartão de crédito/débito e transferência bancária.<br />
+            Em caso de parcelamento, podem incidir juros conforme a operadora de cartão.</p>
+    
+          <p><strong>8. Alterações nos Termos</strong><br />
+            Reservamo-nos o direito de modificar estes termos a qualquer momento. Recomendamos revisar esta página regularmente.</p>
+    
+          <p><strong>Planeta Celular</strong> – Conserto de Celulares com Confiança e Qualidade.</p>
+        </div>
+      </div>
+    </div>
+  </form>
+  <script>
+    function mostrarEndereco() {
+      const checkbox = document.getElementById("coleta");
+      const enderecoBox = document.getElementById("endereco-box");
+  
+      if (checkbox.checked) {
+        enderecoBox.style.display = "block";
+      } else {
+        enderecoBox.style.display = "none";
+        document.getElementById("endereco").value = ""; // limpa se desmarcar
+      }
+    }
+  </script>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>Endereço / Contato</h3>
+          <ul>
+            <li>📍 Rua Quinze de Novembro, 550, Centro</li>
+            <li>
+              <a href="https://wa.me/SEUNUMERO" target="_blank">
+                <i class="fab fa-whatsapp"></i> (14) 99712-8655
+              </a>
+            </li>
+
+            <li>✉️ suporte@planetacelular.com</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Links Rápidos</h3>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="orcamento.html">Orçamento</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="pedido.html">Status do reparo</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Redes Sociais</h3>
+          <ul>
+            <li>
+              <a
+                href="https://www.facebook.com/profile.php?id=61572742367532"
+                target="_blank"
+              >
+                <i class="fab fa-facebook"></i> Facebook
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="https://www.instagram.com/planetacelular14/"
+                target="_blank"
+              >
+                <i class="fab fa-instagram"></i> Instagram
+              </a>
+            </li>
+            <li><a href="#">🐦 Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Planeta Celular. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  
+
+    <script src="script.js"></script>
+  </body>
+</html>

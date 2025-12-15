@@ -1,0 +1,524 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgb(255, 255, 255);
+  max-width: 1920px;
+}
+
+header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 30px;
+  background-color: rgba(173, 173, 173, 0.637);
+  position: relative;
+}
+
+.logo {
+  width: 270px;
+  height: auto;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.nav-menu {
+  z-index: 1000;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  padding: 0;
+}
+
+.nav-menu ul li {
+  position: relative;
+  padding: 12px 17px;
+}
+
+.nav-menu ul li a {
+  position: relative;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 5px 5px;
+  display: inline-block;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease-in-out;
+  border-radius: 12px;
+}
+
+.nav-menu ul li a:hover {
+  border-color: rgb(240, 134, 13);
+}
+
+.cartao {
+  position: relative; /* OBRIGATÓRIO para fixar o label no card */
+  width: 260px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+
+.cartao img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover; /* 🚀 garante que a imagem nunca passe do card */
+  border-radius: 10px;
+}
+
+.cartao h3, 
+.cartao h5 {
+  margin: 5px 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis; /* 🚀 corta o texto quando muito grande */
+  white-space: nowrap;
+}
+
+.label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #7ac943;
+  padding: 5px 12px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  z-index: 10;
+}
+.content {
+  position: relative; /* AGORA a label fica presa onde deve */
+}
+
+#lista-produtos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+
+.content {
+  display: block;
+}
+
+.content img {
+  width: 245px;
+  height: 245px;
+  border-radius: 8px;
+}
+
+.content h3 {
+  margin-top: 13px;
+  font-size: 1.5em;
+  color: #ffffff;
+  text-align: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif "Lucida Sans", Arial, sans-serif;
+}
+
+.status-disponivel {
+  font-size: 1em;
+  color: #1caf28;
+  text-align: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-weight: bolder;
+}
+
+.status-esgotado {
+  font-size: 1em;
+  color: #ff0000c4;
+  text-align: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-weight: bolder;
+}
+
+.label {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  background-color: #0a0a0ac0;
+  color: #f7f7f7;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 7.3px 1px;
+  cursor: context-menu;
+  z-index: 1000;
+}
+
+.content .button {
+  display: list-item;
+  padding: 12px;
+  background-color: #fc7303;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-size: 21px;
+  margin-top: 13px;
+}
+
+.content .button:hover {
+  background-color: #df7e25;
+}
+
+.grid-container {
+  margin-top: 45px;
+  margin-bottom: 180px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 100px;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-menu ul li {
+    padding: 15px 0;
+  }
+
+  .nav-menu.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-toggle {
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: #fc7303;
+  cursor: pointer;
+  display: none;
+}
+
+.topo {
+  margin-top: 0.1%;
+  position: relative;
+  width: 100vw;
+  height: 400px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: left;
+  overflow: hidden;
+  max-width: 1905px;
+}
+
+.banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.topo-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.089);
+  display: solid;
+  padding: 0 8%;
+  color: rgb(0, 0, 0);
+}
+
+.topo-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 90px;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+}
+
+.topo-subtitle {
+  font-size: 26px;
+  margin-bottom: 15px;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  padding: 0 10%;
+}
+
+.topo-subtitle2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  padding: 0 15%;
+}
+
+footer {
+  width: 100vw;
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  position: relative;
+  max-width: 1904px;
+}
+
+footer .footer-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px;
+  max-width: 1920px;
+}
+
+.footer-container {
+  max-width: 1920px;
+  margin: 0 auto;
+  height: 150px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-column h3 {
+  border-bottom: 2px solid #ff7b00;
+  display: inline-block;
+  padding-bottom: 1px;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #f88d29;
+}
+
+.footer-bottom {
+  margin-bottom: 10px;
+  margin-top: 40px;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+#lista-produtos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 90px;
+  justify-content: center;
+  margin-bottom: 150px;
+  max-width: 1400px;
+}
+
+.card-produto {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  width: 250px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 2px 5px rgb(0, 0, 0);
+}
+
+.card-produto img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.card-produto h3 {
+  margin: 10px 0;
+}
+
+.card-produto p {
+  color: #555;
+}
+
+.label-categoria {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #28a745; /* Verde padrão para 'Novo' */
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+.secao {
+  margin-bottom: 500px;
+}
+
+.dropdown-usuario {
+  position: relative;
+  margin-top: 7px;
+}
+
+.dropdown-usuario i {
+  font-size: 20px;
+  cursor: pointer;
+  color: #1b1b1b;
+}
+
+.dropdown-menu {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  top: 120%;
+  right: 0;
+  background: rgba(233, 232, 232, 0.932);
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  list-style: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: 180px;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Garante alinhamento dos textos à esquerda */
+}
+
+.dropdown-menu.aberto {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dropdown-menu li {
+  padding: 8px 20px;
+  white-space: nowrap;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+}
+
+.dropdown-menu a {
+  text-decoration: none;
+  padding: 8px 16px;
+  display: block;
+  width: 100%;
+}
+
+.card-produto .button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 28px;
+  background-color: #ffa64d; /* Laranja suave */
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 30px; /* Borda bem arredondada */
+  font-weight: bold;
+  font-size: 16px;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.card-produto .button:hover {
+  background-color: #ff8c1a; /* Laranja mais forte no hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ======= PATCH FINAL: prende badges aos cards ======= */
+
+/* Garante que qualquer card use position:relative para badges dentro dele */
+.card-produto,
+.cartao,
+.content {
+  position: relative !important;
+  overflow: visible !important; /* permite que o badge fique visível */
+}
+
+/* Força o badge a ficar preso ao card e limita o overflow do texto */
+.label-categoria,
+.label {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 9999 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 80% !important;
+}
+
+/* Caso algum outro estilo posicione o badge de forma diferente, garantimos estas propriedades */
+.label-categoria { 
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+}
+
+/* Pequeno ajuste de segurança para não empurrar o layout verticalmente */
+#lista-produtos {
+  gap: 30px !important;
+  margin-bottom: 40px !important;
+}
+
+/* Se o banner estiver empurrando tudo demais, remova temporariamente este margin-top extra */
+.topo { height: 300px; } /* ajuste para seu gosto: 200-350px */
+
+/* ======= fim do patch final ======= */

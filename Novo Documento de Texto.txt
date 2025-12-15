@@ -1,0 +1,66 @@
+Dentro da tabela de listagem de clientes (exemplo simplificado):
+
+<td>
+  <button class="btn-editar">Editar</button>
+  <button class="btn-ver" onclick="verCliente(index)">Ver Cliente</button>
+</td>
+
+ Criando a seção de visualização do cliente (somente leitura)
+Adicione isso abaixo da tabela de listagem de clientes, inicialmente com display: none;:
+
+
+<div id="visualizacao-cliente" style="display: none;" class="box-visualizacao">
+  <h3>Dados do Cliente</h3>
+  <table>
+    <tr><td><strong>Nome:</strong></td><td id="ver-nome"></td></tr>
+    <tr><td><strong>Telefone:</strong></td><td id="ver-telefone"></td></tr>
+    <tr><td><strong>Email:</strong></td><td id="ver-email"></td></tr>
+    <tr><td><strong>Endereço:</strong></td><td id="ver-endereco"></td></tr>
+    <tr><td><strong>Bairro:</strong></td><td id="ver-bairro"></td></tr>
+    <tr><td><strong>Cidade:</strong></td><td id="ver-cidade"></td></tr>
+  </table>
+  <button onclick="fecharVisualizacao()">Fechar</button>
+</div>
+
+ Estilo (CSS) para a visualização
+Você pode adicionar algo como:
+
+
+.box-visualizacao {
+  background: #f9f9f9;
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+}
+.box-visualizacao table td {
+  padding: 6px 10px;
+}
+
+
+4. JavaScript para exibir os dados do cliente
+No seu script:
+
+function verCliente(index) {
+  const clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+  const cliente = clientes[index];
+
+  document.getElementById('ver-nome').textContent = cliente.nome;
+  document.getElementById('ver-telefone').textContent = cliente.telefone;
+  document.getElementById('ver-email').textContent = cliente.email;
+  document.getElementById('ver-endereco').textContent = cliente.endereco;
+  document.getElementById('ver-bairro').textContent = cliente.bairro;
+  document.getElementById('ver-cidade').textContent = cliente.cidade;
+
+  document.getElementById('visualizacao-cliente').style.display = 'block';
+}
+
+function fecharVisualizacao() {
+  document.getElementById('visualizacao-cliente').style.display = 'none';
+}
+
+
+Com isso, você tem um sistema limpo e profissional: a tabela de listagem exibe apenas os dados principais, e ao clicar em "Ver Cliente", você visualiza o cadastro completo em um painel separado e bem organizado.
+
+Se quiser que a visualização apareça como modal (janela sobreposta), também posso te ajudar a transformar isso rapidinho! Deseja assim?

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Administrativo</title>
+    <link rel="stylesheet" href="administrador.css" />
+    <script src="admin-script.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="admin-header">
+      <div class="logo">Planeta Celular - Admin</div>
+      <div class="notificacoes">
+        <i class="fas fa-bell" id="notificacao-icon"></i>
+        <span class="badge" id="notificacao-badge">3</span>
+        <a href="logout.php"><i class="fas fa-home" id="home-icon"></i></a>
+        <span class="badge" id="home-badge">3</span>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <nav class="sidebar">
+        <ul>
+          <li onclick="mostrarSecao('secao-inicio')">
+            <i class="fas fa-home"></i> Início
+          </li>
+          <li class="dropdown-clientes">
+            <div class="menu-clientes-titulo">
+              <i class="fas fa-user-friends"></i> Clientes
+            </div>
+            <ul class="submenu-clientes">
+              <li onclick="mostrarSubsecaoClientes('cadastro')">
+                Cadastrar Cliente
+              </li>
+              <li onclick="mostrarSubsecaoClientes('listar')">
+                Listar Clientes
+              </li>
+            </ul>
+          </li>
+          <li onclick="mostrarSecao('secao-produtos')">
+            <i class="fas fa-box-open"></i> Produtos
+          </li>
+          <li onclick="mostrarSecao('secao-pedidos');renderizarPedidos()">
+            <i class="fas fa-clipboard-list"></i> Pedidos
+          </li>
+          <li onclick="mostrarSecao('secao-orcamentos'); renderizarOrcamentos()">
+            <i class="fas fa-file-invoice"></i> Orçamentos
+          </li>
+        </ul>
+      </nav>
+
+      <main class="conteudo" id="conteudo-principal">
+        <section id="secao-inicio" class="secao-admin">
+          <div class="inicio-admin">
+            <h2>Bem-vindo ao Painel Administrativo</h2>
+            <p>
+              Selecione uma das opções no menu à esquerda para gerenciar o
+              sistema.
+            </p>
+
+            
+            <div class="resumo-cards"></div>
+          </div>
+        </section>
+
+        <section id="secao-produtos" class="secao-admin" style="display: none">
+          <div class="produtos-admin">
+            <form id="form-produto" onsubmit="salvarProduto(event)" enctype="multipart/form-data">
+              <input type="hidden" id="produto-id" />
+
+              <label for="nome-produto">Nome do produto:</label>
+              <input type="text" id="nome-produto" required />
+
+              <label for="imagem-produto" class="botao-upload">Escolher imagem</label>
+              <input type="file" id="imagem-produto" accept="image/*" required hidden>
+              <span id="nome-arquivo">Nenhuma Imagem Selecionada</span>
+
+              <label for="valor-produto">Valor:</label>
+              <input type="text" name="valor" id="valor-produto" placeholder="R$ 0,00" required>
+
+              <label for="status-produto">Status:</label>
+              <select id="status-produto" required>
+                <option value="Disponível">Disponível</option>
+                <option value="Esgotado">Esgotado</option>
+              </select>
+
+              <label for="produto-categoria">Categoria:</label>
+              <select id="produto-categoria" required>
+                <option value="Novo">Novo</option>
+                <option value="Semi-novo">Semi-novo</option>
+              </select>
+
+              <button type="submit">Adicionar Produto</button>
+            </form>
+
+            <div id="lista-produtos-admin" class="lista-produtos-admin"></div>
+          </div>
+              <!-- Modal de Edição de Produto -->
+              <div id="modal-editar-produto">
+                <div>
+                  <h3>Editar Produto</h3>
+                  <form id="form-editar-produto">
+                    <input type="hidden" id="editar-id-produto" name="id">
+
+                    <label>Nome do Produto:</label>
+                    <input type="text" id="editar-nome-produto" name="nome" required>
+
+                    <label>Status do Produto:</label>
+                    <select id="editar-status-produto" name="status" required>
+                      <option value="Disponível">Disponível</option>
+                      <option value="Esgotado">Esgotado</option>
+                    </select>
+
+                    <label>Categoria do Produto:</label>
+                    <select id="editar-categoria-produto" name="categoria" required>
+                      <option value="Novo">Novo</option>
+                      <option value="Semi-novo">Semi-novo</option>
+                    </select>
+
+                    <label>Valor do Produto:</label>
+                    <input type="text" id="editar-valor-produto" name="valor" required>
+
+                    <div style="margin-top:10px; display:flex; justify-content:space-between;">
+                      <button type="submit">Salvar Produto</button>
+                      <button type="button" onclick="fecharModal()" class="cancelar-btn">Cancelar</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+
+        </section>
+        <section id="secao-rastreio" class="secao-admin" style="display: none">
+          <div class="cabeca-rastreio">
+            <h2>Rastreamento de Pedidos</h2>
+          </div>
+          <div id="mensagem-alerta" class="alert"></div>
+
+          <div class="barra-pesquisa-rastreio">
+            <input
+              type="text"
+              id="pesquisar-pedido"
+              placeholder="🔍 Pesquisar Pedido #12345"
+            />
+            <button onclick="buscarPedido()">Buscar</button>
+          </div>
+
+          <div id="resumo-pedido" class="resumo-pedido" style="display: none">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Aparelho</th>
+                  <th>Tipo</th>
+                  <th>Pedido</th>
+                </tr>
+              </thead>
+              <tbody id="dados-pedido">
+                
+              </tbody>
+            </table>
+
+            <form
+              id="form-detalhes-rastreio"
+              onsubmit="salvarDetalhesRastreio(event)"
+            >
+              <label>Aparelho em reparo:</label>
+              <input type="text" id="aparelho-reparo" />
+
+              <label>Tipo de reparo:</label>
+              <input type="text" id="tipo-reparo" />
+
+              <label>Status do pedido:</label>
+              <input type="text" id="status-pedido" />
+
+              <label>Previsão de entrega:</label>
+              <input type="date" id="previsao-entrega" />
+
+              <label>Status do pagamento:</label>
+              <select id="status-pagamento">
+                <option value="Pago">Pago</option>
+                <option value="Pendente">Pendente</option>
+                <option value="Cancelado">Cancelado</option>
+              </select>
+
+              <label>Mensagem adicional:</label>
+              <textarea
+                id="mensagem-adicional"
+                rows="3"
+                placeholder="Escreva uma observação..."
+              ></textarea>
+
+              <button type="submit">Salvar</button>
+            </form>
+          </div>
+        </section>
+        <section id="secao-clientes" class="secao-admin" style="display: none">
+          
+            <div id="subsecao-cadastro">
+              <div class="cabeca-clientes">
+              <h2>Cadastrar Cliente</h2>
+            </div>
+           
+            <form id="form-cliente" class="formulario-cliente">
+              <label for="cliente-nome">Nome:</label>
+              <input type="text" id="cliente-nome" required />
+            
+              <label for="cliente-email">E-mail:</label>
+              <input type="email" id="cliente-email" required />
+            
+              <label for="cliente-telefone">Telefone:</label>
+              <input type="tel" id="cliente-telefone" required />
+            
+              <label for="cliente-senha">Senha:</label>
+              <input type="password" id="cliente-senha" required />
+            
+              <label for="cliente-nascimento">Data de Nascimento:</label>
+              <input type="date" id="cliente-nascimento" required />
+            
+              <button type="submit" id="btn-salvar-edicao">Salvar</button>
+              <button type="button" id="btn-cancelar-edicao" onclick="cancelarEdicaoCliente()" style="display:none;">
+                Cancelar Edição
+              </button>
+            </form>
+              <div id="alerta" class="alerta" style="display: none"></div>
+            </div>
+        
+
+            <div id="subsecao-listar" style="display: none">
+              <div class="cabeca-clientes">
+              <h2>Clientes Cadastrados</h2>
+            </div>
+              <div class="tabela-container">
+                <table class="tabela-clientes">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Nome</th>
+                      <th>Email</th>
+                      <th>Telefone</th>
+                      <th>Data de Nascimento</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lista-clientes"></tbody>
+
+                  <div id="modal-editar-cliente" class="modal">
+                    <div class="modal-content">
+                      <span class="close">&times;</span>
+                      <h2>Editar Cliente</h2>
+                      <form id="form-editar-cliente">
+                        <input type="hidden" id="editar-id">
+                        <div>
+                          <label>Nome do Cliente:</label>
+                          <input type="text" id="editar-nome" required>
+                        </div>
+                        <div>
+                          <label>Email do Cliente:</label>
+                          <input type="email" id="editar-email" required>
+                        </div>
+                        <div>
+                          <label>Telefone do Cliente:</label>
+                          <input type="text" id="editar-telefone" required>
+                        </div>
+                        <div>
+                          <label>Data de Nascimento do Cliente:</label>
+                          <input type="date" id="editar-data" required>
+                        </div>
+                        <button type="submit" class="btn-editar">Salvar Alterações</button>
+                      </form>
+                    </div>
+                  </div>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="secao-orcamentos" class="secao-admin" style="display:none">
+            <div class="cabeca-orcamentos">
+              <h2>Gerenciamento de Orçamentos</h2>
+            </div>
+          
+            <div class="tabela-container">
+              <table class="tabela-orcamentos">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Modelo</th>
+                    <th>Defeito</th>
+                    <th>Telefone</th>
+                    <th>Endereço</th>
+                    <th>Valor</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+          
+                <tbody id="orcamento-body">
+                  <!-- preenchido automaticamente pelo JS -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="secao-pedidos" class="secao-admin" style="display: none">
+            <div class="cabeca-pedidos">
+              <h2>Gerenciamento de Pedidos</h2>
+            </div>
+          
+            <div id="mensagemAviso" class="aviso" style="display: none;"></div>
+          
+            <div class="pedido-container">
+          
+              <!-- FORMULÁRIO -->
+              <form id="form-pedido">
+                <!-- campo oculto para modo edição -->
+                <input type="hidden" id="pedido-id-edicao">
+          
+                <div class="form-grid">
+                  <div class="form-col1">
+                    
+                    <label for="cliente-pedido">Cliente:</label>
+                    <select id="cliente-pedido" required></select>
+          
+                    <label for="modelo-pedido">Modelo:</label>
+<select id="modelo-pedido" required></select>
+
+<label for="reparo-pedido">Reparo:</label>
+<select id="reparo-pedido" required></select>
+
+                    <label for="endereco-pedido">Endereço:</label>
+                    <input type="text" id="endereco-pedido" required>
+          
+                  </div>
+          
+                  <div class="form-col2">
+
+                    <label for="telefone-pedido">Telefone:</label>
+                    <input type="text" id="telefone-pedido" required>
+          
+                    <label for="status-pedido">Status:</label>
+                    <input type="text" id="status-pedido-form" required>
+          
+                    <label for="previsao-entrega">Previsão de Entrega:</label>
+                    <input type="text" id="previsao-entrega-form" required>
+
+                    <label for="valor-pedido">Valor:</label>
+                    <input type="text" id="valor-pedido" required>
+          
+                    <label for="status-pedido-pedidos">Mensagem:</label>
+                    <input type="text" id="status-pedido-pedidos" required>
+                    
+                  </div>
+                </div>
+          
+                <div class="form-actions">
+                  <div class="linha-botao-pedido">
+                    <button type="button" class="btn-adc-pedido" onclick="adicionarPedido(event)">
+                      Adicionar Pedido
+                  </button>
+                </div>
+          
+                  <button id="btn-salvar-edicao" type="button" style="display:none;">Salvar Alterações</button>
+          
+                  <button id="btn-cancelar-edicao" type="button" style="display:none;" onclick="cancelarEdicaoPedido()">Cancelar</button>
+                </div>
+              </form>
+          
+              <!-- ÁREA EXTRA (editar/excluir) -->
+              <div class="extras-container">
+                <div class="campo-numero-pedido">
+                  <label for="numero-excluir">Número do Pedido:</label>
+                  <input type="number" id="numero-excluir" placeholder="Digite o número do pedido...">
+                </div>
+          
+                <div class="botoes-extras">
+                  <button onclick="editarPedidoPorNumero()">Editar Pedido</button>
+                  <button onclick="excluirPedido()">Excluir Pedido</button>
+                </div>
+              </div>
+          
+              <!-- Lista de pedidos -->
+              <div id="lista-pedidos" class="lista-pedidos"></div>
+          
+            </div>
+          </section>
+          
+          
+          
+          
+      </main>
+    </div>
+    <div id="overlay" class="overlay" onclick="fecharPainel()"></div>
+
+    <div id="painel-lateral" class="painel-lateral">
+      <div class="painel-cabecalho">
+        <h3>Pedidos do Cliente</h3>
+        <button
+          onclick="fecharPainel()"
+          style="
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+          "
+        >
+        </button>
+
+
+        
+      </div>
+      <div id="conteudo-painel" class="painel-conteudo"></div>
+    </div>
+    
+
+<!-- MODAL DE EDIÇÃO -->
+<div id="modal-editar-pedido" class="modal-pedido">
+
+  <div class="modal-content-pedido">
+
+      <span class="modal-close-pedido" onclick="fecharModalPedido()">&times;</span>
+
+      <h2>Editar Pedido</h2>
+
+      <form id="form-editar-pedido">
+
+          <input type="hidden" id="edit-id">
+
+          <label>Cliente:</label>
+          <input type="text" id="edit-cliente" readonly>
+
+          <label>Modelo:</label>
+          <input type="text" id="edit-modelo" readonly>
+
+          <label>Reparo:</label>
+          <input type="text" id="edit-reparo" readonly>
+
+          <label>Telefone:</label>
+          <input type="text" id="edit-telefone" readonly>
+
+          <label>Endereço:</label>
+          <input type="text" id="edit-endereco" readonly>
+
+          <label>Status:</label>
+          <input type="text" id="edit-status">
+
+          <label>Previsão de Entrega:</label>
+          <input type="text" id="edit-previsao">
+
+          <label>Mensagem:</label>
+          <input type="text" id="edit-mensagem">
+
+          <button type="button" class="btn-salvar-editar" onclick="salvarEdicao()">
+              Salvar Alterações
+          </button>
+
+      </form>
+
+  </div><!-- fechamento modal-content-pedido -->
+
+</div><!-- fechamento modal-editar-pedido -->
+
+
+  </body>
+</html>
